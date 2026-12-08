@@ -3,51 +3,54 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Grand Hotel 3D</title>
+<title>Dark Hotel Horror 3D</title>
 <style>
-  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #120c08; font-family: 'Segoe UI', sans-serif; user-select: none; touch-action: none; }
-  #game-wrap { position: fixed; top: 0; left: 0; overflow: hidden; transform-origin: top left; background: #120c08; }
-  canvas { display: block; width: 100%; height: 100%; }
-  #ui { position: absolute; top: 10px; left: 16px; color: #f5deb3; text-shadow: 0 2px 8px rgba(0,0,0,0.95); pointer-events: none; z-index: 5; font-size: 13px; font-weight: 600; max-width: 65%; }
-  #cross { position: absolute; top: 50%; left: 50%; width: 8px; height: 8px; border: 1.5px solid rgba(255, 240, 210, 0.85); border-radius: 50%; transform: translate(-50%,-50%); pointer-events: none; box-shadow: 0 0 8px #d4af37; }
-  #dlg { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); width: 62%; max-width: 500px; background: rgba(26, 18, 12, 0.96); border: 2px solid #d4af37; color: #fff8ee; padding: 14px; display: none; z-index: 35; border-radius: 12px; }
-  button { background: #6e441e; color: #fff8ee; border: 1.5px solid #d4af37; padding: 9px 16px; margin: 8px 8px 0 0; cursor: pointer; font-size: 13px; border-radius: 8px; font-weight: bold; }
-  #start, #gameover, #victory { position: absolute; inset: 0; background: radial-gradient(circle, #3d2817 0%, #1c1109 65%, #0d0704 100%); color: #fff8ee; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; z-index: 40; text-align: center; padding: 20px; }
-  #gameover { background: radial-gradient(circle, #4a0a12 0%, #1a0306 75%, #000 100%); display: none; z-index: 45; }
-  #victory { background: radial-gradient(circle, #0b4f3a 0%, #06261c 65%, #020d0a 100%); display: none; z-index: 46; }
-  #touch-pad { position: absolute; bottom: 20px; left: 22px; width: 132px; height: 132px; z-index: 30; display: block; }
-  .t-btn { position: absolute; width: 44px; height: 44px; background: rgba(40, 26, 16, 0.88); border: 2px solid #ffd700; color: #ffd700; border-radius: 50%; font-size: 18px; display: flex; align-items: center; justify-content: center; touch-action: none; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.6); }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #050303; font-family: 'Segoe UI', sans-serif; user-select: none; touch-action: none; }
+  #game-wrap { position: fixed; top: 0; left: 0; overflow: hidden; transform-origin: top left; background: #050303; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  #flashlight { position: absolute; inset: 0; pointer-events: none; z-index: 4; background: radial-gradient(circle at 50% 50%, rgba(255,245,220,0.04) 0%, rgba(0,0,0,0.35) 38%, rgba(0,0,0,0.88) 72%, rgba(0,0,0,0.98) 100%); }
+  #ui { position: absolute; top: 10px; left: 16px; color: #d6c7b2; text-shadow: 0 2px 8px #000; pointer-events: none; z-index: 6; font-size: 13px; font-weight: 600; max-width: 65%; }
+  #mus-btn { pointer-events: auto; cursor: pointer; display: inline-block; padding: 2px 6px; border-radius: 6px; background: rgba(45, 10, 10, 0.7); border: 1px solid rgba(220, 38, 38, 0.5); }
+  #cross { position: absolute; top: 50%; left: 50%; width: 7px; height: 7px; border: 1.5px solid rgba(255, 220, 180, 0.75); border-radius: 50%; transform: translate(-50%,-50%); pointer-events: none; box-shadow: 0 0 10px #dc2626; z-index: 6; }
+  #dlg { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); width: 62%; max-width: 500px; background: rgba(12, 8, 8, 0.96); border: 2px solid #991b1b; color: #f5ebe0; padding: 14px; display: none; z-index: 35; border-radius: 12px; box-shadow: 0 0 30px #000; }
+  button { background: #3b0d0d; color: #f5ebe0; border: 1.5px solid #dc2626; padding: 9px 16px; margin: 8px 8px 0 0; cursor: pointer; font-size: 13px; border-radius: 8px; font-weight: bold; }
+  #start, #gameover, #victory { position: absolute; inset: 0; background: radial-gradient(circle, #260a0a 0%, #0a0404 65%, #000 100%); color: #f5ebe0; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; z-index: 40; text-align: center; padding: 20px; }
+  #gameover { background: radial-gradient(circle, #45060c 0%, #120103 75%, #000 100%); display: none; z-index: 45; }
+  #victory { background: radial-gradient(circle, #062b22 0%, #02120e 65%, #000 100%); display: none; z-index: 46; }
+  #touch-pad { position: absolute; bottom: 20px; left: 22px; width: 132px; height: 132px; z-index: 30; display: block; touch-action: none; }
+  .t-btn { position: absolute; width: 44px; height: 44px; background: rgba(18, 12, 12, 0.88); border: 2px solid #991b1b; color: #fca5a5; border-radius: 50%; font-size: 18px; display: flex; align-items: center; justify-content: center; touch-action: none; cursor: pointer; box-shadow: 0 2px 12px #000; }
   #t-up { top: 0; left: 44px; } #t-down { bottom: 0; left: 44px; } #t-left { top: 44px; left: 0; } #t-right { top: 44px; right: 0; }
-  #touch-act { position: absolute; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 10px; z-index: 30; }
-  .a-btn { padding: 11px 15px; background: rgba(90, 50, 20, 0.92); border: 2px solid #ffd700; color: #fff8ee; border-radius: 22px; font-weight: bold; font-size: 13px; text-align: center; touch-action: none; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.6); }
+  #touch-act { position: absolute; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 10px; z-index: 30; touch-action: none; }
+  .a-btn { padding: 11px 15px; background: rgba(45, 10, 10, 0.92); border: 2px solid #dc2626; color: #f5ebe0; border-radius: 22px; font-weight: bold; font-size: 13px; text-align: center; touch-action: none; cursor: pointer; box-shadow: 0 2px 12px #000; }
 </style>
 </head>
 <body>
 <div id="game-wrap">
+  <div id="flashlight"></div>
   <div id="start">
-    <h1 style="color:#ffd700; letter-spacing:4px; font-size:28px; margin-bottom:8px;">GRAND HOTEL PALACE</h1>
-    <p style="font-size:17px; color:#f5deb3;">[ НАЖМИТЕ ДЛЯ ВХОДА В ОТЕЛЬ ]</p>
-    <p style="color:#c2a682; font-size:13px;">Автоматический альбомный режим | Кнопки слева — шаг | Палец — обзор</p>
+    <h1 style="color:#ef4444; text-shadow: 0 0 22px #991b1b; letter-spacing:4px; font-size:28px; margin-bottom:8px;">SHADOW HOTEL 3D</h1>
+    <p style="font-size:17px; color:#d6c7b2;">[ НАЖМИТЕ, ЧТОБЫ ВКЛЮЧИТЬ ФОНАРИК ]</p>
+    <p style="color:#8c7a6b; font-size:13px;">Соберите ключи в темноте и не попадитесь призрачному преследователю...</p>
   </div>
 
   <div id="gameover">
-    <h1 style="color:#ff2a44; letter-spacing:4px; font-size:34px; margin-bottom:10px;">ВЫ ПРОИГРАЛИ</h1>
-    <p style="font-size:15px; color:#ffccd5; margin-bottom:18px;">Вы столкнулись с постояльцем в коридоре!</p>
-    <button class="restart-btn" style="font-size:15px; padding:12px 24px;">НАЧАТЬ ЗАНОВО</button>
+    <h1 style="color:#ef4444; text-shadow: 0 0 24px #991b1b; letter-spacing:4px; font-size:34px; margin-bottom:10px;">ТЕМНОТА ПОГЛОТИЛА ВАС</h1>
+    <p style="font-size:15px; color:#fca5a5; margin-bottom:18px;">Преследователь настиг вас в мрачном коридоре.</p>
+    <button class="restart-btn" style="font-size:15px; padding:12px 24px;">ПОПРОБОВАТЬ СНОВА</button>
   </div>
 
   <div id="victory">
-    <h1 style="color:#ffd700; letter-spacing:4px; font-size:34px; margin-bottom:10px;">🏆 ВЫ ПОБЕДИЛИ! 🏆</h1>
-    <p style="font-size:16px; color:#d1fae5; margin-bottom:20px;">Вы прошли все этажи Grand Hotel Palace!</p>
-    <button class="restart-btn" style="font-size:15px; padding:12px 24px; background:#059669;">СЫГРАТЬ ЕЩЁ РАЗ</button>
+    <h1 style="color:#fbbf24; text-shadow: 0 0 20px #059669; letter-spacing:4px; font-size:34px; margin-bottom:10px;">🕯️ ВЫ СПАСЛИСЬ ИЗ ОТЕЛЯ! 🕯️</h1>
+    <p style="font-size:16px; color:#a7f3d0; margin-bottom:20px;">Вы выбрались из темноты невредимым!</p>
+    <button class="restart-btn" style="font-size:15px; padding:12px 24px; background:#064e3b; border-color:#10b981;">СЫГРАТЬ ЕЩЁ РАЗ</button>
   </div>
 
   <div id="ui">
-    <div>🏛️ <span id="lvl" style="color:#ffd700;">ЭТАЖ 1: ХОЛЛ</span> | 🔑 <span id="q" style="color:#fff;">Найти золотой ключ</span></div>
-    <div style="margin-top:4px;">🛎️ <span id="inv" style="color:#d4af37;">Пусто</span> | 🎵 <span id="mus" style="color:#d4af37;">ВКЛ (M)</span></div>
+    <div>🔦 <span id="lvl" style="color:#ef4444;">ЭТАЖ 1: НОЧНОЙ ХОЛЛ</span> | 🔑 <span id="q" style="color:#e5e5e5;">Найдите ключ в темноте!</span></div>
+    <div style="margin-top:4px;">🗝️ <span id="inv" style="color:#fbbf24;">Пусто</span> | <span id="mus-btn">🎵 <span id="mus" style="color:#fca5a5;">ВКЛ (N)</span></span></div>
   </div>
   <div id="cross"></div>
-  <div id="dlg"><h3 id="dt" style="margin:0 0 8px 0;color:#d4af37;"></h3><p id="dx" style="margin:0;line-height:1.5;"></p><div id="dc"></div></div>
+  <div id="dlg"><h3 id="dt" style="margin:0 0 8px 0;color:#ef4444;"></h3><p id="dx" style="margin:0;line-height:1.5;"></p><div id="dc"></div></div>
 
   <div id="touch-pad">
     <div class="t-btn" id="t-up">▲</div>
@@ -57,104 +60,128 @@
   </div>
   <div id="touch-act">
     <div class="a-btn" id="t-use">🔑 ДЕЙСТВИЕ</div>
-    <div class="a-btn" id="t-hit">🪄 ТРОСТЬ</div>
+    <div class="a-btn" id="t-hit">🪄 ОТПУГНУТЬ</div>
   </div>
 
   <canvas id="c"></canvas>
 </div>
-
 <script>
 const wrap = document.getElementById('game-wrap'), canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
 const isForcedLandscape = () => window.innerHeight > window.innerWidth && window.innerWidth <= 900;
 
-// Точная подгонка размера под реальную видимую область браузера на Android
 function resize() {
   const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
   const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
   if (isForcedLandscape()) {
-    wrap.style.width = vh + 'px';
-    wrap.style.height = vw + 'px';
+    wrap.style.width = vh + 'px'; wrap.style.height = vw + 'px';
     wrap.style.transform = `translate(${vw}px, 0px) rotate(90deg)`;
-    canvas.width = Math.floor(vh);
-    canvas.height = Math.floor(vw);
+    canvas.width = Math.floor(vh); canvas.height = Math.floor(vw);
   } else {
-    wrap.style.width = vw + 'px';
-    wrap.style.height = vh + 'px';
+    wrap.style.width = vw + 'px'; wrap.style.height = vh + 'px';
     wrap.style.transform = 'none';
-    canvas.width = Math.floor(vw);
-    canvas.height = Math.floor(vh);
+    canvas.width = Math.floor(vw); canvas.height = Math.floor(vh);
   }
 }
 addEventListener('resize', resize);
 if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);
 setTimeout(resize, 100); resize();
 
+let sharedAC = null;
+function getAudioContext() {
+  if (!sharedAC) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx) sharedAC = new AudioCtx();
+  }
+  if (sharedAC && sharedAC.state === 'suspended') {
+    sharedAC.resume().catch(() => {});
+  }
+  return sharedAC;
+}
+
 let musicOn = false, musicTimer = null;
 function toggleHotelMusic(forceStart) {
+  const ac = getAudioContext();
   if (forceStart && musicOn) return;
   musicOn = forceStart ? true : !musicOn;
-  document.getElementById('mus').innerText = musicOn ? 'ВКЛ (M)' : 'ВЫКЛ (M)';
+  document.getElementById('mus').innerText = musicOn ? 'ВКЛ (N)' : 'ВЫКЛ (N)';
   if (musicTimer) clearInterval(musicTimer);
-  if (!musicOn) return;
-  const chords = [[261.6,329.6,392.0,493.9],[220.0,261.6,329.6,392.0],[174.6,220.0,261.6,329.6],[196.0,246.9,293.7,349.2]];
+  if (!musicOn || !ac) return;
+  const chords = new Array(
+    new Array(98.0, 116.5, 146.8, 207.7),
+    new Array(92.5, 110.0, 138.6, 196.0),
+    new Array(82.4, 98.0, 123.5, 185.0),
+    new Array(73.4, 87.3, 110.0, 164.8)
+  );
   let step = 0;
   const playChord = () => {
     if (!musicOn) return;
     try {
-      const ac = new (window.AudioContext || window.webkitAudioContext)();
+      const ctxAudio = getAudioContext();
+      if (!ctxAudio) return;
       chords[step % chords.length].forEach((freq, i) => {
-        const osc = ac.createOscillator(), gain = ac.createGain();
-        osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, ac.currentTime + i*0.12);
-        gain.gain.setValueAtTime(0.001, ac.currentTime + i*0.12);
-        gain.gain.linearRampToValueAtTime(0.025, ac.currentTime + i*0.12 + 0.15);
-        gain.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 2.4);
-        osc.connect(gain); gain.connect(ac.destination);
-        osc.start(ac.currentTime + i*0.12); osc.stop(ac.currentTime + 2.5);
+        const osc = ctxAudio.createOscillator(), gain = ctxAudio.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(freq, ctxAudio.currentTime + i*0.28);
+        gain.gain.setValueAtTime(0.001, ctxAudio.currentTime + i*0.28);
+        gain.gain.linearRampToValueAtTime(0.055, ctxAudio.currentTime + i*0.28 + 0.35);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctxAudio.currentTime + 2.9);
+        osc.connect(gain); gain.connect(ctxAudio.destination);
+        osc.start(ctxAudio.currentTime + i*0.28); osc.stop(ctxAudio.currentTime + 3.0);
       });
       step++;
     } catch(e) {}
   };
-  playChord(); musicTimer = setInterval(playChord, 2400);
+  playChord(); musicTimer = setInterval(playChord, 2900);
 }
+
+document.getElementById('mus-btn').addEventListener('click', e => {
+  e.stopPropagation();
+  toggleHotelMusic(false);
+});
+document.getElementById('mus-btn').addEventListener('touchstart', e => {
+  e.preventDefault(); e.stopPropagation();
+  toggleHotelMusic(false);
+}, { passive: false });
 
 function playBellSound() {
   try {
-    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    const ac = getAudioContext();
+    if (!ac) return;
     const osc = ac.createOscillator(), gain = ac.createGain();
-    osc.type = 'sine'; osc.frequency.setValueAtTime(1320, ac.currentTime);
-    gain.gain.setValueAtTime(0.15, ac.currentTime); gain.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.6);
-    osc.connect(gain); gain.connect(ac.destination); osc.start(); osc.stop(ac.currentTime + 0.6);
+    osc.type = 'sawtooth'; osc.frequency.setValueAtTime(190, ac.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(60, ac.currentTime + 0.5);
+    gain.gain.setValueAtTime(0.18, ac.currentTime); gain.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.5);
+    osc.connect(gain); gain.connect(ac.destination); osc.start(); osc.stop(ac.currentTime + 0.5);
   } catch(e) {}
 }
 
 function createHotelWall(type, lvl) {
   const tc = document.createElement('canvas'); tc.width = 512; tc.height = 1024;
   const g = tc.getContext('2d'), bg = g.createLinearGradient(0, 0, 0, 1024);
-  if (lvl === 1) { bg.addColorStop(0, '#c7b299'); bg.addColorStop(0.35, '#e8dcc8'); bg.addColorStop(0.75, '#d6c5ad'); bg.addColorStop(1, '#8c7862'); }
-  else { bg.addColorStop(0, '#062c22'); bg.addColorStop(0.35, '#0f5945'); bg.addColorStop(0.75, '#0a3d2f'); bg.addColorStop(1, '#041a14'); }
+  if (lvl === 1) { bg.addColorStop(0, '#140f0d'); bg.addColorStop(0.35, '#2b201b'); bg.addColorStop(0.75, '#1c1512'); bg.addColorStop(1, '#0a0706'); }
+  else { bg.addColorStop(0, '#050f0c'); bg.addColorStop(0.35, '#0c241d'); bg.addColorStop(0.75, '#071411'); bg.addColorStop(1, '#020605'); }
   g.fillStyle = bg; g.fillRect(0, 0, 512, 1024);
-  g.strokeStyle = lvl === 1 ? 'rgba(166, 138, 100, 0.22)' : 'rgba(255, 215, 0, 0.28)'; g.lineWidth = 2;
+  g.strokeStyle = lvl === 1 ? 'rgba(130, 35, 35, 0.28)' : 'rgba(35, 110, 85, 0.28)'; g.lineWidth = 2;
   for (let y = 140; y < 680; y += 130) for (let x = 85; x < 450; x += 170) {
     g.beginPath(); g.moveTo(x, y-24); g.lineTo(x+18, y); g.lineTo(x, y+24); g.lineTo(x-18, y); g.closePath(); g.stroke();
   }
-  g.fillStyle = lvl === 1 ? '#faf5eb' : '#11221d'; g.fillRect(0, 0, 512, 68);
-  g.fillStyle = '#d4af37'; g.fillRect(0, 68, 512, 6);
-  g.strokeStyle = lvl === 1 ? '#faf5eb' : '#d4af37'; g.lineWidth = 8; g.strokeRect(48, 125, 416, 560);
+  g.fillStyle = '#0f0c0a'; g.fillRect(0, 0, 512, 68);
+  g.fillStyle = '#4a3520'; g.fillRect(0, 68, 512, 6);
+  g.strokeStyle = '#241b16'; g.lineWidth = 8; g.strokeRect(48, 125, 416, 560);
   const wood = g.createLinearGradient(0, 740, 0, 1024);
-  if (lvl === 1) { wood.addColorStop(0, '#5c3a21'); wood.addColorStop(1, '#26160b'); } else { wood.addColorStop(0, '#141e1b'); wood.addColorStop(1, '#070c0a'); }
+  wood.addColorStop(0, '#140d08'); wood.addColorStop(1, '#050302');
   g.fillStyle = wood; g.fillRect(0, 740, 512, 284);
-  g.fillStyle = '#d4af37'; g.fillRect(0, 736, 512, 6);
-  if (type === 2) { g.fillStyle = '#1b140e'; g.fillRect(88, 260, 336, 360); g.strokeStyle = lvl===1?'#d4af37':'#00ffaa'; g.lineWidth = 8; g.strokeRect(88, 260, 336, 360); }
-  if (type === 3) { g.fillStyle = '#1f1610'; g.fillRect(106, 280, 300, 320); g.strokeStyle = '#ffd700'; g.lineWidth = 10; g.strokeRect(106, 280, 300, 320); g.fillStyle = lvl===1?'#ffd700':'#00f5ff'; g.beginPath(); g.arc(256, 440, 36, 0, Math.PI*2); g.fill(); }
-  if (type === 4) { g.fillStyle = lvl===1?'#3d2210':'#4a0e17'; g.fillRect(76, 150, 360, 874); g.strokeStyle = '#ffd700'; g.lineWidth = 10; g.strokeRect(76, 150, 360, 874); }
+  g.fillStyle = '#3d2b19'; g.fillRect(0, 736, 512, 6);
+  if (type === 2) { g.fillStyle = '#0a0705'; g.fillRect(88, 260, 336, 360); g.strokeStyle = lvl===1?'#991b1b':'#059669'; g.lineWidth = 8; g.strokeRect(88, 260, 336, 360); }
+  if (type === 3) { g.fillStyle = '#0d0907'; g.fillRect(106, 280, 300, 320); g.strokeStyle = '#b45309'; g.lineWidth = 10; g.strokeRect(106, 280, 300, 320); g.fillStyle = lvl===1?'#f59e0b':'#10b981'; g.beginPath(); g.arc(256, 440, 36, 0, Math.PI*2); g.fill(); }
+  if (type === 4) { g.fillStyle = '#240606'; g.fillRect(76, 150, 360, 874); g.strokeStyle = '#991b1b'; g.lineWidth = 10; g.strokeRect(76, 150, 360, 874); }
   return tc;
 }
 const texLvl1 = { 1: createHotelWall(1, 1), 2: createHotelWall(2, 1), 3: createHotelWall(3, 1), 4: createHotelWall(4, 1) };
 const texLvl2 = { 1: createHotelWall(1, 2), 2: createHotelWall(2, 2), 3: createHotelWall(3, 2), 4: createHotelWall(4, 2) };
 let textures = texLvl1;
 
-const mapLvl1 = ["111111111111","100001000041","101101011101","101000000101","101011210001","100010000101","111010110131","100000100001","111111111111"];
-const mapLvl2 = ["111111111111","100010000041","101010111101","101000000101","101112110001","100000010101","101111010131","100000000001","111111111111"];
+const mapLvl1 = new Array("111111111111","100001000041","101101011101","101000000101","101011210001","100010000101","111010110131","100000100001","111111111111");
+const mapLvl2 = new Array("111111111111","100010000041","101010111101","101000000101","101112110001","100000010101","101111010131","100000000001","111111111111");
 let map = mapLvl1.map(r => r.split('').map(Number));
 
 const npcImg = new Image();
@@ -182,19 +209,22 @@ npcImg.onerror = () => {
 };
 npcImg.src = 'hero.png';
 
-const player = { x: 2.5, y: 7.5, dir: -Math.PI / 2, speed: 3.4, rotSpeed: 3.2, bob: 0, recoil: 0 };
-const npc = { x: 5.5, y: 3.5, dir: 0, speed: 1.5, walk: 0, turnTimer: 0, redFlash: 0 };
+const player = { x: 1.5, y: 7.5, dir: -Math.PI / 2, speed: 3.6, rotSpeed: 3.2, bob: 0, recoil: 0 };
+const npc = { x: 8.5, y: 1.5, dir: 0, speed: 1.35, walk: 0, redFlash: 0, stun: 0 };
 const state = { started: false, dlg: false, hasKey: false, fixed: false, over: false, level: 1 }, keys = {};
-let drag = false, moved = false, lastTouchPos = null;
+let drag = false, moved = false;
+let lookTouchId = null, lastTouchPos = null;
 
 function resetGame() {
   state.level = 1; textures = texLvl1; map = mapLvl1.map(r => r.split('').map(Number));
-  player.x = 2.5; player.y = 7.5; player.dir = -Math.PI / 2; player.recoil = 0;
-  npc.x = 5.5; npc.y = 3.5; npc.dir = 0; npc.speed = 1.5; npc.redFlash = 0;
+  player.x = 1.5; player.y = 7.5; player.dir = -Math.PI / 2; player.recoil = 0;
+  npc.x = 8.5; npc.y = 1.5; npc.speed = 1.35; npc.redFlash = 0; npc.stun = 0;
   state.hasKey = false; state.fixed = false; state.dlg = false; state.over = false;
-  document.getElementById('lvl').innerText = 'ЭТАЖ 1: ХОЛЛ';
+  lookTouchId = null; lastTouchPos = null;
+  Object.keys(keys).forEach(k => keys[k] = false);
+  document.getElementById('lvl').innerText = 'ЭТАЖ 1: НОЧНОЙ ХОЛЛ';
   document.getElementById('inv').innerText = 'Пусто';
-  document.getElementById('q').innerText = 'Найти золотой ключ';
+  document.getElementById('q').innerText = 'Найдите ключ в темноте!';
   document.getElementById('gameover').style.display = 'none';
   document.getElementById('victory').style.display = 'none';
 }
@@ -209,10 +239,32 @@ document.getElementById('start').addEventListener('touchstart', e => { e.prevent
 
 function bindTouchKey(id, code) {
   const el = document.getElementById(id);
-  const on = e => { e.preventDefault(); e.stopPropagation(); keys[code] = true; };
-  const off = e => { e.preventDefault(); e.stopPropagation(); keys[code] = false; };
-  el.addEventListener('touchstart', on, { passive: false }); el.addEventListener('touchend', off, { passive: false });
-  el.addEventListener('mousedown', on); el.addEventListener('mouseup', off); el.addEventListener('mouseleave', off);
+  let btnTouchId = null;
+  const on = e => {
+    e.preventDefault(); e.stopPropagation();
+    if (e.changedTouches && e.changedTouches.length > 0) {
+      btnTouchId = e.changedTouches[0].identifier;
+    }
+    keys[code] = true;
+  };
+  const off = e => {
+    e.preventDefault(); e.stopPropagation();
+    if (e.changedTouches && btnTouchId !== null) {
+      let matched = false;
+      for (let i = 0; i < e.changedTouches.length; i++) {
+        if (e.changedTouches[i].identifier === btnTouchId) matched = true;
+      }
+      if (!matched) return;
+    }
+    btnTouchId = null;
+    keys[code] = false;
+  };
+  el.addEventListener('touchstart', on, { passive: false });
+  el.addEventListener('touchend', off, { passive: false });
+  el.addEventListener('touchcancel', off, { passive: false });
+  el.addEventListener('mousedown', on);
+  el.addEventListener('mouseup', off);
+  el.addEventListener('mouseleave', off);
 }
 bindTouchKey('t-up', 'KeyW'); bindTouchKey('t-down', 'KeyS'); bindTouchKey('t-left', 'KeyA'); bindTouchKey('t-right', 'KeyD');
 
@@ -222,28 +274,55 @@ document.getElementById('t-hit').addEventListener('touchstart', e => { e.prevent
 document.getElementById('t-hit').onclick = () => { if (state.started && !state.dlg && !state.over) swingStaff(); };
 
 canvas.addEventListener('touchstart', e => {
-  if (e.touches.length === 1) lastTouchPos = isForcedLandscape() ? e.touches[0].clientY : e.touches[0].clientX;
-}, { passive: true });
+  e.preventDefault();
+  if (lookTouchId === null && e.changedTouches.length > 0) {
+    const t = e.changedTouches[0];
+    lookTouchId = t.identifier;
+    lastTouchPos = isForcedLandscape() ? t.clientY : t.clientX;
+  }
+}, { passive: false });
+
 canvas.addEventListener('touchmove', e => {
-  if (!state.started || state.dlg || state.over || lastTouchPos === null) return;
-  const cur = isForcedLandscape() ? e.touches[0].clientY : e.touches[0].clientX;
-  player.dir += (cur - lastTouchPos) * 0.015;
-  lastTouchPos = cur;
-}, { passive: true });
-canvas.addEventListener('touchend', () => { lastTouchPos = null; });
+  e.preventDefault();
+  if (!state.started || state.dlg || state.over || lookTouchId === null) return;
+  for (let i = 0; i < e.changedTouches.length; i++) {
+    const t = e.changedTouches[i];
+    if (t.identifier === lookTouchId) {
+      const cur = isForcedLandscape() ? t.clientY : t.clientX;
+      player.dir += (cur - lastTouchPos) * 0.014;
+      lastTouchPos = cur;
+      break;
+    }
+  }
+}, { passive: false });
+
+const clearLookTouch = e => {
+  if (lookTouchId === null) return;
+  for (let i = 0; i < e.changedTouches.length; i++) {
+    if (e.changedTouches[i].identifier === lookTouchId) {
+      lookTouchId = null;
+      lastTouchPos = null;
+      break;
+    }
+  }
+};
+canvas.addEventListener('touchend', clearLookTouch, { passive: false });
+canvas.addEventListener('touchcancel', clearLookTouch, { passive: false });
 
 addEventListener('mousedown', e => { if (e.target === canvas && state.started && !state.dlg && !state.over) { drag = true; moved = false; } });
 addEventListener('mouseup', () => { if (drag && !moved && state.started && !state.dlg && !state.over) swingStaff(); drag = false; });
 addEventListener('mousemove', e => { if (state.started && !state.dlg && !state.over && drag) { if (Math.abs(e.movementX) > 1) moved = true; player.dir += e.movementX * 0.0075; } });
 addEventListener('keydown', e => {
   keys[e.code] = true;
+  if (e.code === 'KeyN' || e.code === 'KeyM') {
+    toggleHotelMusic(false);
+    return;
+  }
   if (!state.started || state.dlg || state.over) return;
-  if (e.code === 'KeyM') toggleHotelMusic(false);
   if (e.code === 'KeyF' || e.code === 'ControlLeft') swingStaff();
   if (e.code === 'KeyE' || e.code === 'Space' || e.code === 'Enter') checkAction();
 });
 addEventListener('keyup', e => keys[e.code] = false);
-
 function swingStaff() {
   if (player.recoil > 0.3) return;
   player.recoil = 1.0; playBellSound();
@@ -251,7 +330,10 @@ function swingStaff() {
   let diff = Math.atan2(dy, dx) - player.dir;
   while (diff > Math.PI) diff -= Math.PI * 2;
   while (diff < -Math.PI) diff += Math.PI * 2;
-  if (dist < 2.2 && Math.abs(diff) < 0.65) npc.redFlash = 1.0;
+  if (dist < 2.2 && Math.abs(diff) < 0.65) {
+    npc.redFlash = 1.0;
+    npc.stun = 2.0;
+  }
 }
 
 function showDlg(t, x, btns) {
@@ -266,32 +348,34 @@ function showDlg(t, x, btns) {
 }
 
 function checkAction() {
-  [0.8, 1.3, 1.8].forEach(d => {
+  const dists = new Array(0.8, 1.3, 1.8);
+  dists.forEach(d => {
     if (state.dlg) return;
-    const tx = Math.floor(player.x + Math.cos(player.dir) * d), ty = Math.floor(player.y + Math.sin(player.dir) * d), c = map[ty] && map[ty][tx];
+    const tx = Math.floor(player.x + Math.cos(player.dir) * d), ty = Math.floor(player.y + Math.sin(player.dir) * d);
+    const c = map[ty] && map[ty][tx];
     const isL2 = state.level === 2;
-    if (c === 3) showDlg(isL2 ? 'Кабинет люкса' : 'Гостиничный сейф', isL2 ? 'Вы нашли платиновую карту от Пентхауса!' : 'Вы забрали золотой ключ от люкса!', [{ t: 'Забрать', f: () => {
+    if (c === 3) showDlg(isL2 ? 'Тёмный кабинет' : 'Ржавый сейф', isL2 ? 'В темноте вы нащупали ключ-карту выхода!' : 'Вы забрали старинный ключ от лестницы!', new Array({ t: 'Забрать', f: () => {
       state.hasKey = true; map[ty][tx] = 1;
-      document.getElementById('inv').innerText = isL2 ? 'Платиновая карта 💳' : 'Золотой ключ 🔑';
-      document.getElementById('q').innerText = isL2 ? 'Активируйте пульт лифта' : 'Зарегистрируйте ключ в центре';
-    }}]);
+      document.getElementById('inv').innerText = isL2 ? 'Карта выхода 💳' : 'Старинный ключ 🔑';
+      document.getElementById('q').innerText = isL2 ? 'Скорее к пульту лифта!' : 'Бегите к стойке в центре!';
+    }}));
     else if (c === 2) !state.hasKey
-      ? showDlg(isL2 ? 'Пульт лифта' : 'Стойка консьержа', 'ДОСТУП ЗАКРЫТ. Сначала заберите ключ-карту в правом крыле.', [{ t: 'Отойти', f: ()=>{} }])
-      : showDlg(isL2 ? 'Пульт лифта' : 'Стойка консьержа', isL2 ? 'Карта принята! Лифт в Пентхаус разблокирован.' : 'Ключ принят! Двери люкса открыты.', [{ t: 'Продолжить', f: () => {
+      ? showDlg(isL2 ? 'Пульт лифта' : 'Стойка отеля', 'ЗАПЕРТО. Сначала найдите ключ в глубине тёмного крыла.', new Array({ t: 'Отойти', f: ()=>{} }))
+      : showDlg(isL2 ? 'Пульт лифта' : 'Стойка отеля', isL2 ? 'Питание подано! Лифт выхода открыт.' : 'Механизм сработал! Дверь наверх открыта.', new Array({ t: 'Продолжить', f: () => {
           state.fixed = true;
-          document.getElementById('q').innerText = isL2 ? 'Войдите в золотой лифт!' : 'Идите к дверям люкса!';
-        }}]);
+          document.getElementById('q').innerText = isL2 ? 'Бегите в лифт спасения!' : 'Бегите к красной двери!';
+        }}));
     else if (c === 4) {
-      if (!state.fixed) showDlg('Закрытая дверь', 'Дверь заперта. Активируйте доступ на центральной стойке.', [{ t: 'Закрыть', f: ()=>{} }]);
-      else if (!isL2) showDlg('Президентский люкс', 'Дверь открыта! Вы поднимаетесь на 2-й этаж в изумрудные апартаменты.', [{ t: 'Войти на 2-й этаж', f: () => {
+      if (!state.fixed) showDlg('Запертая дверь', 'Дверь заколочена. Нужно повернуть рычаг на центральной стойке.', new Array({ t: 'Закрыть', f: ()=>{} }));
+      else if (!isL2) showDlg('Проход на 2-й этаж', 'Вы успели захлопнуть дверь перед тенью! Впереди 2-й этаж.', new Array({ t: 'Подняться в темноту', f: () => {
         state.level = 2; textures = texLvl2; state.hasKey = false; state.fixed = false;
         map = mapLvl2.map(r => r.split('').map(Number));
         player.x = 1.5; player.y = 7.5; player.dir = -Math.PI / 2;
-        npc.x = 7.5; npc.y = 3.5; npc.speed = 1.85;
-        document.getElementById('lvl').innerText = 'ЭТАЖ 2: ИЗУМРУДНЫЙ ЛЮКС';
+        npc.x = 8.5; npc.y = 1.5; npc.speed = 1.55; npc.stun = 0;
+        document.getElementById('lvl').innerText = 'ЭТАЖ 2: ЗАБРОШЕННЫЙ ЛЮКС';
         document.getElementById('inv').innerText = 'Пусто';
-        document.getElementById('q').innerText = 'Найдите платиновую карту!';
-      }}]);
+        document.getElementById('q').innerText = 'Найдите карту выхода!';
+      }}));
       else {
         state.over = true; playBellSound();
         document.getElementById('victory').style.display = 'flex';
@@ -300,19 +384,60 @@ function checkAction() {
   });
 }
 
-function canMove(nx, ny) {
-  const r = 0.28;
-  return map[Math.floor(ny-r)][Math.floor(nx-r)]===0 && map[Math.floor(ny-r)][Math.floor(nx+r)]===0 && map[Math.floor(ny+r)][Math.floor(nx-r)]===0 && map[Math.floor(ny+r)][Math.floor(nx+r)]===0;
+function canMove(nx, ny, r = 0.28) {
+  return map[Math.floor(ny-r)] && map[Math.floor(ny+r)] &&
+         map[Math.floor(ny-r)][Math.floor(nx-r)]===0 && map[Math.floor(ny-r)][Math.floor(nx+r)]===0 &&
+         map[Math.floor(ny+r)][Math.floor(nx-r)]===0 && map[Math.floor(ny+r)][Math.floor(nx+r)]===0;
 }
+
+function findNextStep(sx, sy, tx, ty) {
+  const startX = Math.floor(sx), startY = Math.floor(sy);
+  const goalX = Math.floor(tx), goalY = Math.floor(ty);
+  if (startX === goalX && startY === goalY) return { x: tx, y: ty };
+
+  const queue = new Array({ x: startX, y: startY, first: null });
+  const visited = new Set([startX + ',' + startY]);
+  const dirs = new Array(new Array(1,0), new Array(-1,0), new Array(0,1), new Array(0,-1));
+
+  while (queue.length > 0) {
+    const cur = queue.shift();
+    for (const dir of dirs) {
+      const nx = cur.x + dir[0], ny = cur.y + dir[1];
+      const key = nx + ',' + ny;
+      if (visited.has(key) || !map[ny] || map[ny][nx] !== 0) continue;
+      visited.add(key);
+      const firstStep = cur.first || { x: nx + 0.5, y: ny + 0.5 };
+      if (nx === goalX && ny === goalY) return firstStep;
+      queue.push({ x: nx, y: ny, first: firstStep });
+    }
+  }
+  return { x: startX + 0.5, y: startY + 0.5 };
+}
+
 function update(dt) {
   if (player.recoil > 0) player.recoil = Math.max(0, player.recoil - dt * 4.5);
   if (npc.redFlash > 0) npc.redFlash = Math.max(0, npc.redFlash - dt * 2.2);
   if (!state.started || state.dlg || state.over) return;
 
-  npc.walk += dt * 7; npc.turnTimer -= dt;
-  const nx = npc.x + Math.cos(npc.dir) * npc.speed * dt, ny = npc.y + Math.sin(npc.dir) * npc.speed * dt;
-  if (canMove(nx, ny) && npc.turnTimer > 0) { npc.x = nx; npc.y = ny; }
-  else { npc.dir = [0, Math.PI/2, Math.PI, -Math.PI/2][Math.floor(Math.random()*4)]; npc.turnTimer = 1.5 + Math.random()*2.5; }
+  if (npc.stun > 0) {
+    npc.stun = Math.max(0, npc.stun - dt);
+  } else {
+    npc.walk += dt * 6;
+    const cx = Math.floor(npc.x) + 0.5, cy = Math.floor(npc.y) + 0.5;
+    const target = findNextStep(npc.x, npc.y, player.x, player.y);
+
+    let aimX = target.x, aimY = target.y;
+    if (Math.abs(target.x - cx) > 0.1 && Math.abs(npc.y - cy) > 0.12) { aimX = cx; aimY = cy; }
+    else if (Math.abs(target.y - cy) > 0.1 && Math.abs(npc.x - cx) > 0.12) { aimX = cx; aimY = cy; }
+
+    const vx = aimX - npc.x, vy = aimY - npc.y, d = Math.hypot(vx, vy);
+    if (d > 0.02) {
+      const step = npc.speed * dt;
+      const nx = npc.x + (vx / d) * step, ny = npc.y + (vy / d) * step;
+      if (canMove(nx, npc.y, 0.40)) npc.x = nx;
+      if (canMove(npc.x, ny, 0.40)) npc.y = ny;
+    }
+  }
 
   if (keys['ArrowLeft']) player.dir -= player.rotSpeed * dt;
   if (keys['ArrowRight']) player.dir += player.rotSpeed * dt;
@@ -324,25 +449,26 @@ function update(dt) {
   if (dx !== 0 || dy !== 0) {
     const len = Math.hypot(dx, dy); dx /= len; dy /= len;
     const px = player.x + dx * player.speed * dt, py = player.y + dy * player.speed * dt;
-    if (canMove(px, player.y)) player.x = px;
-    if (canMove(player.x, py)) player.y = py;
+    if (canMove(px, player.y, 0.28)) player.x = px;
+    if (canMove(player.x, py, 0.28)) player.y = py;
     player.bob += dt * 11;
   } else player.bob = 0;
 
   if (Math.hypot(npc.x - player.x, npc.y - player.y) < 0.65) {
-    state.over = true;
-    document.getElementById('gameover').style.display = 'flex';
+    state.over = true; document.getElementById('gameover').style.display = 'flex';
   }
 }
 
 function drawChandelier(sx, ceilingY, wallH) {
   const s = wallH / 400; if (s < 0.08) return;
-  ctx.save();
-  ctx.strokeStyle = '#d4af37'; ctx.lineWidth = Math.max(1, 3*s);
+  const t = performance.now() * 0.015;
+  const blink = (Math.sin(t * 2.3) * Math.cos(t * 5.7) > 0.72) ? 0.15 : 0.75;
+  ctx.save(); ctx.globalAlpha = blink;
+  ctx.strokeStyle = '#5c4328'; ctx.lineWidth = Math.max(1, 3*s);
   ctx.beginPath(); ctx.moveTo(sx, ceilingY); ctx.lineTo(sx, ceilingY + 38*s); ctx.stroke();
-  ctx.fillStyle = '#ffd700'; ctx.beginPath(); ctx.ellipse(sx, ceilingY + 48*s, 48*s, 10*s, 0, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = state.level === 1 ? '#fffbe6' : '#a7f3d0';
-  [-40, 0, 40].forEach(ox => { ctx.beginPath(); ctx.arc(sx + ox*s, ceilingY + 42*s, Math.max(1.5, 4*s), 0, Math.PI*2); ctx.fill(); });
+  ctx.fillStyle = '#78552b'; ctx.beginPath(); ctx.ellipse(sx, ceilingY + 48*s, 48*s, 10*s, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = state.level === 1 ? '#fbbf24' : '#34d399';
+  new Array(-40, 0, 40).forEach(ox => { ctx.beginPath(); ctx.arc(sx + ox*s, ceilingY + 42*s, Math.max(1.5, 4*s), 0, Math.PI*2); ctx.fill(); });
   ctx.restore();
 }
 
@@ -350,7 +476,15 @@ function drawNPC(sx, horizon, baseWallH) {
   const walkCycle = Math.sin(npc.walk * 1.35), bob = Math.abs(walkCycle) * (baseWallH * 0.018);
   const floorY = horizon + baseWallH * 0.5, charH = baseWallH * 0.90;
   ctx.save();
-  ctx.fillStyle = 'rgba(10,10,10,0.5)'; ctx.beginPath(); ctx.ellipse(sx, floorY, charH*0.18, charH*0.045, 0, 0, Math.PI*2); ctx.fill();
+
+  const pulse = 0.24 + Math.sin(performance.now() * 0.008) * 0.09;
+  const aura = ctx.createRadialGradient(sx, floorY - charH*0.48, charH*0.05, sx, floorY - charH*0.48, charH*0.52);
+  aura.addColorStop(0, `rgba(220, 38, 38, ${pulse})`);
+  aura.addColorStop(1, 'rgba(220, 38, 38, 0)');
+  ctx.fillStyle = aura;
+  ctx.beginPath(); ctx.arc(sx, floorY - charH*0.48, charH*0.52, 0, Math.PI*2); ctx.fill();
+
+  ctx.fillStyle = 'rgba(0,0,0,0.8)'; ctx.beginPath(); ctx.ellipse(sx, floorY, charH*0.20, charH*0.05, 0, 0, Math.PI*2); ctx.fill();
 
   const imgW = cleanSprite && (cleanSprite.naturalWidth || cleanSprite.width);
   const imgH = cleanSprite && (cleanSprite.naturalHeight || cleanSprite.height);
@@ -365,7 +499,7 @@ function drawNPC(sx, horizon, baseWallH) {
     ctx.drawImage(cleanSprite, imgW*0.48, pantSliceY, imgW*0.13, pantSliceH, sx + w*0.005, floorY - extH - rightLift, legW, extH);
 
     if (npc.redFlash > 0 && redSprite) {
-      ctx.save(); ctx.globalAlpha = npc.redFlash * 0.65;
+      ctx.save(); ctx.globalAlpha = npc.redFlash * 0.7;
       ctx.drawImage(redSprite, imgW*0.34, pantSliceY, imgW*0.13, pantSliceH, sx - w*0.145, floorY - extH - leftLift, legW, extH);
       ctx.drawImage(redSprite, imgW*0.48, pantSliceY, imgW*0.13, pantSliceH, sx + w*0.005, floorY - extH - rightLift, legW, extH);
       ctx.restore();
@@ -374,18 +508,18 @@ function drawNPC(sx, horizon, baseWallH) {
     ctx.save(); ctx.translate(sx, floorY - charH*0.17 - bob); ctx.rotate(walkCycle * 0.02);
     ctx.drawImage(cleanSprite, 0, cropY, imgW, cropH, -w/2, -upperH, w, upperH);
     if (npc.redFlash > 0 && redSprite) {
-      ctx.globalAlpha = npc.redFlash * 0.65;
+      ctx.globalAlpha = npc.redFlash * 0.7;
       ctx.drawImage(redSprite, 0, cropY, imgW, cropH, -w/2, -upperH, w, upperH);
     }
     ctx.restore();
   } else {
     const s = charH / 200, swing = walkCycle * 8 * s;
-    ctx.fillStyle = npc.redFlash > 0 ? '#dc2626' : '#1e293b';
+    ctx.fillStyle = npc.redFlash > 0 ? '#dc2626' : '#0f172a';
     ctx.fillRect(sx - 18*s, floorY - 75*s + swing, 14*s, 75*s - swing);
     ctx.fillRect(sx + 4*s, floorY - 75*s - swing, 14*s, 75*s + swing);
-    ctx.fillStyle = npc.redFlash > 0 ? '#ef4444' : '#334155';
+    ctx.fillStyle = npc.redFlash > 0 ? '#ef4444' : '#1e293b';
     ctx.beginPath(); ctx.roundRect(sx - 24*s, floorY - 148*s - bob, 48*s, 78*s, 8*s); ctx.fill();
-    ctx.fillStyle = npc.redFlash > 0 ? '#fca5a5' : '#fde047';
+    ctx.fillStyle = npc.redFlash > 0 ? '#fca5a5' : '#94a3b8';
     ctx.beginPath(); ctx.arc(sx, floorY - 170*s - bob, 18*s, 0, Math.PI*2); ctx.fill();
   }
   ctx.restore();
@@ -394,8 +528,8 @@ function drawNPC(sx, horizon, baseWallH) {
 function drawStaff(w, h) {
   const bobX = Math.cos(player.bob * 0.5) * 10, bobY = Math.abs(Math.sin(player.bob)) * 10, swing = player.recoil * 0.45;
   ctx.save(); ctx.translate(w * 0.72 + bobX, h * 0.98 + bobY); ctx.rotate(-0.28 - swing);
-  ctx.fillStyle = '#5c3114'; ctx.beginPath(); ctx.roundRect(-10, -h * 0.56, 20, h * 0.62, 6); ctx.fill();
-  ctx.fillStyle = '#ffd700'; ctx.beginPath(); ctx.arc(0, -h * 0.56, 18, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#241409'; ctx.beginPath(); ctx.roundRect(-10, -h * 0.56, 20, h * 0.62, 6); ctx.fill();
+  ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.arc(0, -h * 0.56, 18, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 }
 
@@ -404,24 +538,14 @@ function render() {
   const dirX = Math.cos(player.dir), dirY = Math.sin(player.dir), planeX = -dirY * 0.66, planeY = dirX * 0.66;
   const isL2 = state.level === 2;
 
-  ctx.fillStyle = isL2 ? '#0b2920' : '#e8dcc8'; ctx.fillRect(0, 0, w, horizon);
+  ctx.fillStyle = isL2 ? '#030806' : '#0d0907';
+  ctx.fillRect(0, 0, w, horizon);
 
-  const rayDirX0 = dirX - planeX, rayDirY0 = dirY - planeY, rayDirX1 = dirX + planeX, rayDirY1 = dirY + planeY;
-  for (let y = Math.floor(horizon) + 1; y < h; y += 3) {
-    const p = y - horizon, rowDist = (0.5 * h) / p;
-    const stepX = rowDist * (rayDirX1 - rayDirX0) / w, stepY = rowDist * (rayDirY1 - rayDirY0) / w;
-    let fx = player.x + rowDist * rayDirX0, fy = player.y + rowDist * rayDirY0;
-    const shade = Math.max(0.2, 1 - rowDist / 13);
-    for (let x = 0; x < w; x += 6) {
-      const onCarpet = (fx > 4.25 && fx < 5.75 && fy > 1.2 && fy < 7.8);
-      const border = onCarpet && (fx < 4.36 || fx > 5.64);
-      let r, g, b;
-      if (isL2) { r = border ? 255 : (onCarpet ? 12 : 20); g = border ? 215 : (onCarpet ? 85 : 35); b = border ? 0 : (onCarpet ? 65 : 30); }
-      else { r = border ? 212 : (onCarpet ? 138 : 115); g = border ? 175 : (onCarpet ? 18 : 74); b = border ? 55 : (onCarpet ? 34 : 44); }
-      ctx.fillStyle = `rgb(${r*shade|0},${g*shade|0},${b*shade|0})`; ctx.fillRect(x, y, 6, 3);
-      fx += stepX * 6; fy += stepY * 6;
-    }
-  }
+  const floorGrad = ctx.createLinearGradient(0, horizon, 0, h);
+  if (isL2) { floorGrad.addColorStop(0, '#010504'); floorGrad.addColorStop(0.45, '#051410'); floorGrad.addColorStop(1, '#0a241c'); }
+  else { floorGrad.addColorStop(0, '#050302'); floorGrad.addColorStop(0.45, '#1a100a'); floorGrad.addColorStop(1, '#2b1b11'); }
+  ctx.fillStyle = floorGrad;
+  ctx.fillRect(0, horizon, w, h - horizon);
 
   const zBuf = new Float32Array(w);
   for (let x = 0; x < w; x++) {
@@ -439,19 +563,26 @@ function render() {
     const baseWallH = h / perpDist, floorLine = horizon + baseWallH * 0.5, highWallH = baseWallH * 1.65, drawStart = floorLine - highWallH;
     let wallX = (side === 0 ? player.y + perpDist * rayDirY : player.x + perpDist * rayDirX); wallX -= Math.floor(wallX);
     let texX = Math.floor(wallX * 512); if ((side === 0 && rayDirX > 0) || (side === 1 && rayDirY < 0)) texX = 511 - texX;
-    ctx.drawImage(textures[hit] || textures[1], texX, 0, 1, 1024, x, drawStart, 1, highWallH);
-    const fog = Math.min(0.65, (perpDist / 15) + (side === 1 ? 0.14 : 0));
-    if (fog > 0.02) { ctx.fillStyle = isL2 ? `rgba(4,20,16,${fog.toFixed(2)})` : `rgba(28,18,10,${fog.toFixed(2)})`; ctx.fillRect(x, drawStart, 1, highWallH); }
+    const wallTex = textures[hit] || textures[1];
+    ctx.drawImage(wallTex, texX, 0, 1, 1024, x, drawStart, 1, highWallH);
+
+    const fog = Math.min(0.92, (perpDist / 8.0) + (side === 1 ? 0.16 : 0));
+    if (fog > 0.02) { ctx.fillStyle = `rgba(4,2,2,${fog.toFixed(2)})`; ctx.fillRect(x, drawStart, 1, highWallH); }
   }
 
-  const sprites = [{ type: 'npc', x: npc.x, y: npc.y }, { type: 'lamp', x: 2.5, y: 5.5 }, { type: 'lamp', x: 5.5, y: 2.5 }, { type: 'lamp', x: 8.5, y: 2.5 }];
+  const sprites = new Array(
+    { type: 'npc', x: npc.x, y: npc.y },
+    { type: 'lamp', x: 2.5, y: 5.5 },
+    { type: 'lamp', x: 5.5, y: 2.5 },
+    { type: 'lamp', x: 8.5, y: 2.5 }
+  );
   const invDet = 1.0 / (planeX * dirY - dirX * planeY);
   sprites.forEach(sp => { const sx = sp.x - player.x, sy = sp.y - player.y; sp.tx = invDet*(dirY*sx - dirX*sy); sp.ty = invDet*(-planeY*sx + planeX*sy); });
   sprites.sort((a, b) => b.ty - a.ty);
   sprites.forEach(sp => {
-    if (sp.ty <= 0.25) return;
+    if (sp.ty <= 0.35) return;
     const screenX = Math.floor((w / 2) * (1 + sp.tx / sp.ty));
-    if (screenX >= 0 && screenX < w && sp.ty < zBuf[screenX]) {
+    if (screenX >= 0 && screenX < w && (sp.ty - 0.15) < zBuf[screenX]) {
       const baseWallH = h / sp.ty;
       if (sp.type === 'lamp') drawChandelier(screenX, (horizon + baseWallH*0.5) - baseWallH*1.65, baseWallH);
       else drawNPC(screenX, horizon, baseWallH);
@@ -463,11 +594,11 @@ function render() {
   const ms = 10;
   for (let y = 0; y < map.length; y++) for (let x = 0; x < map[y].length; x++) {
     const c = map[y][x];
-    ctx.fillStyle = c===1?(isL2?'#10b981':'#bfa888'):c===2?'#d4af37':c===3?'#ffd700':c===4?'#ef4444':(isL2?'#06261c':'#24160d');
+    ctx.fillStyle = c===1?(isL2?'#065f46':'#3b3532'):c===2?'#b45309':c===3?'#f59e0b':c===4?'#dc2626':'#080605';
     ctx.fillRect(w - 135 + x*ms, 14 + y*ms, ms - 1, ms - 1);
   }
-  ctx.fillStyle = npc.redFlash > 0 ? '#ff2244' : '#38bdf8'; ctx.beginPath(); ctx.arc(w - 135 + npc.x*ms, 14 + npc.y*ms, 2.5, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = '#ffd700'; ctx.beginPath(); ctx.arc(w - 135 + player.x*ms, 14 + player.y*ms, 2.5, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(w - 135 + npc.x*ms, 14 + npc.y*ms, 2.5, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(w - 135 + player.x*ms, 14 + player.y*ms, 2.5, 0, Math.PI*2); ctx.fill();
 }
 
 let last = performance.now();
