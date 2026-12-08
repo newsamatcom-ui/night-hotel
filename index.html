@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Dark Hotel Horror 3D</title>
+<link rel="manifest" href="./manifest.json">
 <style>
   html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #050303; font-family: 'Segoe UI', sans-serif; user-select: none; touch-action: none; }
   #game-wrap { position: fixed; top: 0; left: 0; overflow: hidden; transform-origin: top left; background: #050303; }
@@ -608,6 +609,7 @@ function render() {
 let last = performance.now();
 function loop(now) { update((now - last)/1000); last = now; render(); requestAnimationFrame(loop); }
 requestAnimationFrame(loop);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
 </script>
 </body>
 </html>

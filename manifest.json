@@ -1,0 +1,17 @@
+{
+  "name": "Shadow Hotel 3D",
+  "short_name": "Shadow Hotel",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#050303",
+  "theme_color": "#050303",
+  "icons": [
+    {
+      "src": "./hero.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
