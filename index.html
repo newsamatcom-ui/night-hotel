@@ -106,11 +106,11 @@ function toggleHotelMusic(forceStart) {
   document.getElementById('mus').innerText = musicOn ? 'ВКЛ (N)' : 'ВЫКЛ (N)';
   if (musicTimer) clearInterval(musicTimer);
   if (!musicOn || !ac) return;
-  const chords = new Array(
-    new Array(98.0, 116.5, 146.8, 207.7),
-    new Array(92.5, 110.0, 138.6, 196.0),
-    new Array(82.4, 98.0, 123.5, 185.0),
-    new Array(73.4, 87.3, 110.0, 164.8)
+   const chords = new Array(
+    new Array(293.66, 349.23, 440.00, 554.37),
+    new Array(261.63, 329.63, 392.00, 493.88),
+    new Array(220.00, 261.63, 329.63, 415.30),
+    new Array(196.00, 246.94, 293.66, 369.99)
   );
   let step = 0;
   const playChord = () => {
@@ -118,19 +118,23 @@ function toggleHotelMusic(forceStart) {
     try {
       const ctxAudio = getAudioContext();
       if (!ctxAudio) return;
+      if (ctxAudio.state === 'suspended') ctxAudio.resume();
       chords[step % chords.length].forEach((freq, i) => {
         const osc = ctxAudio.createOscillator(), gain = ctxAudio.createGain();
-        osc.type = 'sine'; osc.frequency.setValueAtTime(freq, ctxAudio.currentTime + i*0.28);
-        gain.gain.setValueAtTime(0.001, ctxAudio.currentTime + i*0.28);
-        gain.gain.linearRampToValueAtTime(0.055, ctxAudio.currentTime + i*0.28 + 0.35);
-        gain.gain.exponentialRampToValueAtTime(0.0001, ctxAudio.currentTime + 2.9);
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, ctxAudio.currentTime + i * 0.35);
+        gain.gain.setValueAtTime(0.001, ctxAudio.currentTime + i * 0.35);
+        gain.gain.linearRampToValueAtTime(0.18, ctxAudio.currentTime + i * 0.35 + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctxAudio.currentTime + i * 0.35 + 2.2);
         osc.connect(gain); gain.connect(ctxAudio.destination);
-        osc.start(ctxAudio.currentTime + i*0.28); osc.stop(ctxAudio.currentTime + 3.0);
+        osc.start(ctxAudio.currentTime + i * 0.35);
+        osc.stop(ctxAudio.currentTime + i * 0.35 + 2.3);
       });
       step++;
     } catch(e) {}
   };
-  playChord(); musicTimer = setInterval(playChord, 2900);
+  playChord(); musicTimer = setInterval(playChord, 2600);
+
 }
 
 document.getElementById('mus-btn').addEventListener('click', e => {
